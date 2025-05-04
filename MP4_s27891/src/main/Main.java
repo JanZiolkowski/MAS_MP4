@@ -1,3 +1,5 @@
+package main;
+
 import attributes_constraints.Car;
 
 import java.io.*;
@@ -8,7 +10,8 @@ public class Main {
         if(loadAll(pathToSerializedFile)){
             System.out.println("File interacted with!");
         }
-        AttributeConstraints();
+        //For Attribute Constraints
+        //AttributeConstraints();
 
         writeToFile(pathToSerializedFile);
     }
