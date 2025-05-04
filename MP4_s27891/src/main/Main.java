@@ -10,7 +10,8 @@ public class Main {
         if(loadAll(pathToSerializedFile)){
             System.out.println("File interacted with!");
         }
-        //For Attribute Constraints
+        //Cases:
+        //1. For Attribute Constraints
         //AttributeConstraints();
 
         writeToFile(pathToSerializedFile);

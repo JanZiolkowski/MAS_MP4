@@ -1,5 +1,7 @@
 package attributes_constraints;
 
+import main.Extentable;
+
 /**
  * This class will be used to show an example for static and dynamic constrains
  * When it comes to reusal of setLicensePlate, it makes sense because sometimes there are temporary license plates or they have to reregistered due to resons like (lost license plate, change in ownership).
@@ -13,7 +15,7 @@ public class Car {
         setMileage(mileage);
 
     }
-
+    //setter for Milage with conditions
     public void setMileage(int mileage) {
         //This is if statement responsible for static constraint
         if(mileage <0)
@@ -25,7 +27,7 @@ public class Car {
             throw new IllegalArgumentException("(Dynamic constraint)The new milage cannot be lower, than current one!");
         }
     }
-
+    //setter for license plate with condition
     public void setLicensePlate(String licensePlate) throws Exception {
 
         if(licensePlate==null)
@@ -38,6 +40,14 @@ public class Car {
         }else {
             throw new Exception("(Static Constraint)The license plate has to be in proper format (2 capital letters, 4 numbers and 1 capital letter)! Ex.: WT8722P");
         }
+    }
+    //getters::
+    public int getMileage() {
+        return mileage;
+    }
+
+    public String getLicensePlate() {
+        return licensePlate;
     }
 
     @Override

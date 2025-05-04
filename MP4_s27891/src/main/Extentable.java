@@ -28,12 +28,18 @@ public abstract class Extentable implements Serializable {
             extent = new ArrayList();
             allExtents.put(theClass, extent);
         }
-        extent.add(this);
-
+        addInstanceInConstructor(extent);
     }
 
     /**
-     * Do not override this method!
+     * I moved this snipped code to separate method, so I could override it when it comes to implementing my custom extent.
+     */
+    protected void addInstanceInConstructor(List<Extentable> extent){
+        extent.add(this);
+    }
+
+    /**
+     * Basic removal mechanism for removing an instance from extent
      */
     protected void removeFromExtent(){
         Class theClass = this.getClass();
@@ -52,7 +58,7 @@ public abstract class Extentable implements Serializable {
             extent.remove(this);
         }
     }
-    public static List<Extentable> getAllInstances(Class classArgument){
+    public static List<? extends Extentable> getAllInstances(Class classArgument){
         List<Extentable> extentables=allExtents.get(classArgument);
         if(extentables == null){
             return null;
