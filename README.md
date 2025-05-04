@@ -6,7 +6,7 @@ The following text is a set of recommendations for the implementation of UML con
 
 ### 1. **In accordance with the requirements described in Section 3 of the requirements document each construct should have a separate business example (do not combine the constructions listed in the mini-project requirements).**
 
-### 2. Attribute constraints.
+### 2. Attribute constraints. (DONE!) (NOT CHECKED YET!)
 
   2.1 Attribute constraints should be taken into account at the time of object initialization and attribute value change (setXXX method).
 
