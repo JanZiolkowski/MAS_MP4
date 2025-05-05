@@ -24,7 +24,7 @@ The following text is a set of recommendations for the implementation of UML con
 
     2.3.2.3. String format checked by a regular expression
 
-### 3. ‘unique’ constraint.
+### 3. ‘unique’ constraint. (DONE!) (MUST DO TEST CASES!)(NOT CHECKED YET!)
 
   3.1 Refers to the uniqueness of an attribute value (or combination of multiple attributes) within a class extent.
 

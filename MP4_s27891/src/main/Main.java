@@ -1,8 +1,10 @@
 package main;
 
 import attributes_constraints.Car;
+import unique.GuildMember;
 
 import java.io.*;
+import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
@@ -13,6 +15,8 @@ public class Main {
         //Cases:
         //1. For Attribute Constraints
         //AttributeConstraints();
+        //2. For unique constraint
+        UniqueConstraint();
 
         writeToFile(pathToSerializedFile);
     }
@@ -45,6 +49,26 @@ public class Main {
             e.printStackTrace();
         }
     }
+    public static void UniqueConstraint(){
+        try{
+
+
+            System.out.println(GuildMember.getAllUniqueNicknames());
+            List<GuildMember> gmList = (List<GuildMember>) GuildMember.getAllInstances(GuildMember.class);
+            //GuildMember glOld = gmList.get(0);
+           // glOld.removeGuildMember();
+//            glOld.setNickname("Bawar");
+//            GuildMember guildMember = GuildMember.CreateGuildMember("Bawar","Ania",1);
+//            System.out.println(GuildMember.getAllUniqueNicknames());
+//            guildMember.setNickname("Jana");
+//            GuildMember guildMember1 = GuildMember.CreateGuildMember("Bambi", "Mira",2);
+            GuildMember.checkNickname("Bambi");
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+
+
     //IO Extent
 
     /**

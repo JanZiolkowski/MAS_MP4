@@ -28,13 +28,6 @@ public abstract class Extentable implements Serializable {
             extent = new ArrayList();
             allExtents.put(theClass, extent);
         }
-        addInstanceInConstructor(extent);
-    }
-
-    /**
-     * I moved this snipped code to separate method, so I could override it when it comes to implementing my custom extent.
-     */
-    protected void addInstanceInConstructor(List<Extentable> extent){
         extent.add(this);
     }
 
