@@ -4,18 +4,17 @@ import java.util.stream.Collectors;
 
 /**
  * This class will be used to show a 'unique' constraint.
- * Due to my general implementation, this class will be overriding methods from main.Extentable.
  */
-public class GuildMember{
+public class Player {
     //This is a unique attribute
     private String nickname;
     //This will be an extent for this class, which for saving/retrival
     private String name;
     private int level;
     //Collection holding all values of unique attribute
-    private static Map<String,GuildMember> classExtentMap = new HashMap<>();
+    private static Map<String, Player> classExtentMap = new HashMap<>();
 
-    private GuildMember(String nickname, String name, int level) {
+    private Player(String nickname, String name, int level) {
 
         this.name = name;
         this.level = level;
@@ -23,14 +22,14 @@ public class GuildMember{
 
     }
     //A class method which is used first to check whether there is already an object
-    public static GuildMember CreateGuildMember(String nickname, String name, int level){
+    public static Player CreateGuildMember(String nickname, String name, int level){
         try {
             //Validation before calling the constructor for the all values
             checkNickname(nickname);
             checkName(name);
             checkLevel(level);
 
-            return new GuildMember(nickname,name,level);
+            return new Player(nickname,name,level);
         }catch (Exception e){
             e.printStackTrace();
         }

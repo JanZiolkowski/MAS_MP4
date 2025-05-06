@@ -3,14 +3,12 @@ package main;
 import attributes_constraints.Car;
 import subset.Faith;
 import subset.Human;
-import unique.GuildMember;
+import unique.Player;
 import xor.WildAnimal;
 import xor.WildlifeSanctuary;
 import xor.Zoo;
 
-import java.io.*;
 import java.time.LocalDateTime;
-import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
@@ -61,13 +59,17 @@ public class Main {
     public static void UniqueConstraint(){
         try{
             //1.Initialize
-            GuildMember guildMember = GuildMember.CreateGuildMember("Bawar","Ania",1);
-            GuildMember guildMember1 = GuildMember.CreateGuildMember("Bambi", "Mira",2);
+            Player player = Player.CreateGuildMember("Bawar","Ania",1);
+            Player player1 = Player.CreateGuildMember("Bambi", "Mira",2);
 
 
             //Exception Cases:
-            //1.Changing Name for one object, which the other has
-            //GuildMember.checkNickname("Bambi");
+            //1.Changing unique attribute (nickname) for one object, which the other has (Exception Raised!)
+//            guildMember.setNickname("Bambi");
+            //However if we change first Bambi then Bawar to Bambi there won't be a problem!
+            player1.setNickname("Wizzard");
+            player.setNickname("Bambi");
+            //We can see all unique nicknames
 
 
         }catch (Exception e){
