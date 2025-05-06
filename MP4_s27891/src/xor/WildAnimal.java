@@ -12,17 +12,20 @@ Business case for the wild animal is that at the same time the animal cannot be 
  */
 public class WildAnimal {
     private String name;
+    private String species;
     private LocalDateTime birthdate;
 
     private Zoo zoo;
     private WildlifeSanctuary sanctuary;
 
-    public WildAnimal(String name, int year, int month, int day, int hour, int minute) {
+    public WildAnimal(String name,String species ,int year, int month, int day, int hour, int minute) {
         setName(name);
+        setSpecies(species);
         setBirthdate(LocalDateTime.of(year,month,day,hour,minute));
     }
-    public WildAnimal(String name, LocalDateTime birthdate) {
+    public WildAnimal(String name,String species, LocalDateTime birthdate) {
         setName(name);
+        setSpecies(species);
         setBirthdate(birthdate);
     }
 
@@ -34,11 +37,19 @@ public class WildAnimal {
 
         this.name = name;
     }
+    public void setSpecies(String species) {
+        if (species == null){
+            throw new NullPointerException("Species of the wild animal cannot be nullable!");
+        } else if (name.isBlank()) {
+            throw new IllegalArgumentException("Species of the wild animal cannot be blank!");}
+
+        this.species = species;
+    }
 
     public void setBirthdate(LocalDateTime possibleBirthDate) {
         if(possibleBirthDate==null)
             throw new NullPointerException("Birth date of wild animal cannot be null!");
-        if(possibleBirthDate.isBefore(LocalDateTime.now()))
+        if(possibleBirthDate.isAfter(LocalDateTime.now()))
             throw new IllegalArgumentException("Birth Date of the wild animal cannot be in the future!");
 
         this.birthdate =possibleBirthDate;
@@ -144,5 +155,14 @@ public class WildAnimal {
      */
     public boolean isInSanctuary(){
         return this.sanctuary != null;
+    }
+
+    @Override
+    public String toString() {
+        return "WildAnimal{" +
+                "name='" + name + '\'' +
+                ", species='" + species + '\'' +
+                ", birthdate=" + birthdate +
+                '}';
     }
 }

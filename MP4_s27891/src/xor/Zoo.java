@@ -80,4 +80,12 @@ public class Zoo {
     public List<WildAnimal> getExhibits() {
         return new LinkedList<>(exhibits);
     }
+
+    @Override
+    public String toString() {
+        return "Zoo{" +
+                "name='" + name + '\'' +
+                ", country='" + country + '\'' +
+                '}';
+    }
 }

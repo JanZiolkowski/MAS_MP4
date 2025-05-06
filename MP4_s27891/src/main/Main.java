@@ -4,8 +4,12 @@ import attributes_constraints.Car;
 import subset.Faith;
 import subset.Human;
 import unique.GuildMember;
+import xor.WildAnimal;
+import xor.WildlifeSanctuary;
+import xor.Zoo;
 
 import java.io.*;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public class Main {
@@ -20,10 +24,12 @@ public class Main {
         //2. For unique constraint
         //UniqueConstraint();
         //3. For subset constraint:
-        SubsetConstraint();
+        //SubsetConstraint();
 
         //4. Custom Business Constraint:
 //        CustomBusinessConstraint();
+        //5. XOR Constraint
+        XORConstraint();
 
         writeToFile(pathToSerializedFile);
     }
@@ -161,6 +167,21 @@ public class Main {
             //b)No capital letter
             //human.setSurname("zas");
 
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+
+    public static void XORConstraint(){
+        try{
+            //Arrange
+            WildAnimal monkey = new WildAnimal("Poppy","Monkey",2018,5,3,12,43);
+            WildAnimal chimpanzee = new WildAnimal("Kong","Chimpanzee", LocalDateTime.now().minusMonths(5));
+            Zoo zoo = new Zoo("Warsaw Zoo","Poland");
+            WildlifeSanctuary wildlifeSanctuary = new WildlifeSanctuary("Amazon Sanctuary","Brazil");
+            //Act
+            monkey.addZoo(zoo);
+            zoo.addExhibit(chimpanzee);
         }catch (Exception e){
             e.printStackTrace();
         }

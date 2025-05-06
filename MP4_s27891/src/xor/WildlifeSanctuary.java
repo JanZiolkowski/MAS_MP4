@@ -80,4 +80,12 @@ public class WildlifeSanctuary {
     public List<WildAnimal> getInhabitants() {
         return new LinkedList<>(inhabitants);
     }
+
+    @Override
+    public String toString() {
+        return "WildlifeSanctuary{" +
+                "name='" + name + '\'' +
+                ", country='" + country + '\'' +
+                '}';
+    }
 }
