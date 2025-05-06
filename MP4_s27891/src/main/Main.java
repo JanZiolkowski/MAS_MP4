@@ -177,11 +177,42 @@ public class Main {
             //Arrange
             WildAnimal monkey = new WildAnimal("Poppy","Monkey",2018,5,3,12,43);
             WildAnimal chimpanzee = new WildAnimal("Kong","Chimpanzee", LocalDateTime.now().minusMonths(5));
-            Zoo zoo = new Zoo("Warsaw Zoo","Poland");
-            WildlifeSanctuary wildlifeSanctuary = new WildlifeSanctuary("Amazon Sanctuary","Brazil");
+            Zoo warsawZoo = new Zoo("Warsaw Zoo","Poland");
+            WildlifeSanctuary brazilSanctuary = new WildlifeSanctuary("Amazon Sanctuary","Brazil");
             //Act
-            monkey.addZoo(zoo);
-            zoo.addExhibit(chimpanzee);
+            //Adding both animals to warsawZoo in 2 different ways
+            monkey.addZoo(warsawZoo);
+            warsawZoo.addExhibit(chimpanzee);
+            //Displaying that they are in warsawZoo
+            System.out.println("Animals in "+warsawZoo+" :");
+            warsawZoo.getExhibits().forEach(x -> System.out.println(x));
+
+            //For now let's transfer chimpanzee to sanctuary:
+            //First we remove reference
+            chimpanzee.removeZoo();
+
+            brazilSanctuary.addInhabitant(chimpanzee); // or chimpanzee.addWildLifeSanctuary(brazilSanctuary);
+
+            System.out.println("Animals in sanctuary "+brazilSanctuary+" :");
+            brazilSanctuary.getInhabitants().forEach(x -> System.out.println(x));
+
+            //Exceptions Cases Testing
+            //1. I want to reassign monkey to sanctuary, but it is still in association with Zoo, hence there will be an custom exception raised!
+//            monkey.addWildLifeSanctuary(brazilSanctuary);
+            //2. The same for chimpanzee, but other way round, however exception is the same custom type (MutuallyExclusiveAssociationException), but the message is different
+//            chimpanzee.addZoo(warsawZoo);
+            //1b and 2b This exceptions also will be raised if we try to add from zoo or sanctuary side!
+            //1b method on sanctuary
+//            brazilSanctuary.addInhabitant(monkey);
+            //2b method on zoo
+//            warsawZoo.addExhibit(chimpanzee);
+
+            //3. Moreover, If animal is already at a place (either Zoo or Sanctuary) , he there will be an exception (illegalargumentexception raised if we want to link it again
+            //So each of those 4 calls will cause exceptions:
+//            monkey.addZoo(warsawZoo);
+//            warsawZoo.addExhibit(monkey);
+//            chimpanzee.addWildLifeSanctuary(brazilSanctuary);
+//            brazilSanctuary.addInhabitant(chimpanzee);
         }catch (Exception e){
             e.printStackTrace();
         }

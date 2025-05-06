@@ -49,11 +49,14 @@ public class WildlifeSanctuary {
             throw new MutuallyExclusiveAssociationException("We cannot add animal to the sanctuary, because it is already in a Zoo");
         } else if (wildAnimal.isInSanctuary() & wildAnimal.getSanctuary()!=this) { //The sanctuary musn't be different than those we add!
             throw new MutuallyExclusiveAssociationException("Animal is already present in different sanctuary!");
-        }else{
+            //Before adding wild animal we check whether we are not duplicating references to the same object
+        }else if(!containsWildAnimal(wildAnimal)){
             inhabitants.add(wildAnimal);
             if(!wildAnimal.isInSanctuary()){ //Reverse link reference mechanism for adding the reference in wild animal to the sanctuary!
                 wildAnimal.addWildLifeSanctuary(this);
             }
+        }else{
+            throw new MutuallyExclusiveAssociationException("We cannot add this animal to the Sanctuary, because he is already there!");
         }
     }
 
