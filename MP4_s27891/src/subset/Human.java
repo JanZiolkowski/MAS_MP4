@@ -1,30 +1,36 @@
 package subset;
 
+import java.util.List;
+
 public class Human {
     private String name;
     private String surname;
     private Faith belief;
     private Faith managedBelief;
 
-    public Human(String name, String surname) {
+    public Human(String name, String surname) throws CustomConstraintException{
+        try{
         setName(name);
         setSurname(surname);
+        }catch(CustomConstraintException ex){
+            throw new CustomConstraintException("The name and surname during creating of the object cannot be set to the same value!");
+        }
     }
 
-    public void setName(String name) {
+    public void setName(String name) throws CustomConstraintException {
         checkStringNames(name);
         if(surname!=null)
             if(surname.equals(name)){
-                throw new IllegalArgumentException("Name cannot be of the same value as surname!");
+                throw new CustomConstraintException("Name cannot be of the same value as surname!");
             }
         this.name = name;
     }
 
-    public void setSurname(String surname) {
-        checkStringNames(name);
+    public void setSurname(String surname) throws CustomConstraintException {
+        checkStringNames(surname);
         if(name!=null)
             if(name.equals(surname)){
-                throw new IllegalArgumentException("Surname cannot be of the same value as name!");
+                throw new CustomConstraintException("Surname cannot be of the same value as name!");
             }
         this.surname = surname;
     }
@@ -52,9 +58,9 @@ public class Human {
         }
     }
     //Remove
-    public void removeFaith() throws SubsetException {
+    public void removeFaith() throws SubsetConstraintException {
         if(managedBelief!=null)
-            throw new SubsetException("We cannot remove superset (religion) due to fact that Human is a priest, first he has to be demoted to be only believer!");
+            throw new SubsetConstraintException("We cannot remove superset (religion) due to fact that Human is a priest, first he has to be demoted to be only believer!");
         if(this.belief!=null){
         Faith removedFaith = this.belief;
         this.belief=null;
@@ -66,22 +72,25 @@ public class Human {
     }
     //Association Subset
     //ADD
-    public void addManagedFaith(Faith managedBelief) throws SubsetException {
+    public void addManagedFaith(Faith managedBelief) throws SubsetConstraintException {
         if(managedBelief == null)
             throw new NullPointerException("Reference to managed belief cannot be null!");
         if(managedBelief != belief)
-            throw new SubsetException("The believer cannot become a priest in faith which he does not belief!");
+            throw new SubsetConstraintException("The believer cannot become a priest in faith which he does not belief!");
         if(this.managedBelief == null){
             this.managedBelief = managedBelief;
             //Reverse Connection
-            if(!managedBelief.isBeliever(this))
-                managedBelief.addBeliver(this);
+            if(!managedBelief.isPriest(this))
+                managedBelief.addPriest(this);
         }
     }
     //Remove
     public void removeManagedFaith(){
+        //Reverse Removal
         if(managedBelief!=null){
-            
+            Faith removedManagedFaith = this.managedBelief;
+            this.managedBelief=null;
+            removedManagedFaith.removePriest(this);
 
         }
     }
@@ -101,6 +110,17 @@ public class Human {
     public Faith getManagedBelief() {
         return managedBelief;
     }
+    @Override
+    public String toString() {
+        String s = "Human{" +
+                "name='" + name + '\'' +
+                ", surname='" + surname + '\'';
+        if(belief!=null)
+            s += ", belief=" + belief;
 
+        if(managedBelief!=null)
+            s += ", managedBelief=" + managedBelief;
 
+        return s+'}';
+    }
 }

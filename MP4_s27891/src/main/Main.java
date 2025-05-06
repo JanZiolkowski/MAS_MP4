@@ -1,6 +1,8 @@
 package main;
 
 import attributes_constraints.Car;
+import subset.Faith;
+import subset.Human;
 import unique.GuildMember;
 
 import java.io.*;
@@ -16,7 +18,12 @@ public class Main {
         //1. For Attribute Constraints
         //AttributeConstraints();
         //2. For unique constraint
-        UniqueConstraint();
+        //UniqueConstraint();
+        //3. For subset constraint:
+        SubsetConstraint();
+
+        //4. Custom Business Constraint:
+//        CustomBusinessConstraint();
 
         writeToFile(pathToSerializedFile);
     }
@@ -68,6 +75,72 @@ public class Main {
         }
     }
 
+    public static void SubsetConstraint(){
+        try{
+
+            //1. Arrange proper
+            Human human = new Human("Andrew","Smith");
+            Human human1 = new Human("Alice","Smithness");
+            Human human2 = new Human("John","Low");
+            Faith faith = new Faith("Buddism",false);
+
+            //1.1.a Link believers
+
+            faith.addBeliver(human);
+            human1.addFaith(faith);
+            human2.addFaith(faith);
+
+            //1.2 Link priests
+
+            faith.addPriest(human1);
+            human2.addManagedFaith(faith);
+
+
+            //From Human side check
+            System.out.println(human);
+            System.out.println(human1);
+            System.out.println(human2);
+            //From Faith side
+            int i = 1;
+            System.out.println("Believers");
+            for (Human believer: faith.getBelievers()){
+                System.out.println((i++)+" believer : name="+believer.getName()+" ;surname="+believer.getSurname());
+            }
+            System.out.println("Priests");
+            i=1;
+            for (Human believer: faith.getPriests()){
+                System.out.println((i++)+" priest : name="+believer.getName()+" ;surname="+believer.getSurname());
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
+
+    public static void CustomBusinessConstraint(){
+        try {
+            Human human;
+            //1. First case -> Error: When we have exception of wrongly done attributes in constructor!
+//            human = new Human("Jan", "Jan");
+
+            //Initialization of human variable shared between 2nd and 3rd case:
+            human = new Human("Jan","Ziolkowski");
+            //2. Second case -> Error: When we try to set same name or surname as object has (uncomment either a) or b) to check subcase!)
+
+            //a) using setter for name with the argument the same as current surname
+            //human.setName("Ziolkowski");
+            //b) using setter for surname with the argument the same as current name
+            //human.setSurname("Jan");
+
+            //3. Just regex rule, which is that name or either surname needs to start with capital letter and at least has 3 characters in total and of course only letters are enabled
+            //a)Too short name
+            //human.setName("Wa");
+            //b)No capital letter
+            //human.setSurname("zas");
+
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
 
     //IO Extent
 
