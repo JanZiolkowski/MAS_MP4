@@ -24,7 +24,7 @@ The following text is a set of recommendations for the implementation of UML con
 
     2.3.2.3. String format checked by a regular expression
 
-### 3. ‘unique’ constraint. (DONE!) (MUST DO TEST CASES!)(NOT CHECKED YET!)
+### 3. ‘unique’ constraint. (DONE WITH TESTS!)(NOT CHECKED YET!)
 
   3.1 Refers to the uniqueness of an attribute value (or combination of multiple attributes) within a class extent.
 
@@ -76,7 +76,7 @@ The following text is a set of recommendations for the implementation of UML con
 
   5.3. As part of the implementation, the check for uniqueness of the association in the constructor of the intermediate class should be removed.
 
-### 6. ‘XOR’ constraint. (DONE without TESTS! NEED TO DO!) (NOT CHECKED YET!)
+### 6. ‘XOR’ constraint. (DONE with TESTS!) (NOT CHECKED YET!)
 
   6.1 Applies to situations where a class is linked by at least two associations. Only one type of association among the associations marked ‘XOR’ can exist for a given object at any given time.
 
@@ -84,7 +84,7 @@ The following text is a set of recommendations for the implementation of UML con
 
   6.3 When creating an association, make sure that there are no links in any other association that are mutually exclusive. If this is the case, raise an exception.
 
- ### 7. Own business constraint. (INITIALLY DONE WITH TESTS!) (NOT CHECKED YET!)
+ ### 7. Own business constraint. (RETHINK AND MAKE NEW!) (NOT CHECKED YET!)
 
   7.1. Can apply to an association, or to an attribute.
 
