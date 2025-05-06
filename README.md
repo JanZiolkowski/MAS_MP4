@@ -6,7 +6,7 @@ The following text is a set of recommendations for the implementation of UML con
 
 ### 1. **In accordance with the requirements described in Section 3 of the requirements document each construct should have a separate business example (do not combine the constructions listed in the mini-project requirements).**
 
-### 2. Attribute constraints. (DONE!) (NOT CHECKED YET!)
+### 2. Attribute constraints. (DONE WITH TESTS!) (NOT CHECKED YET!)
 
   2.1 Attribute constraints should be taken into account at the time of object initialization and attribute value change (setXXX method).
 
@@ -46,7 +46,7 @@ The following text is a set of recommendations for the implementation of UML con
 
    3.6.3 Validation involves checking whether the new attribute value already exists in the mentioned collection. If so, an exception should be raised.
 
-### 4. ‘subset’ constraint.
+### 4. ‘subset’ constraint. (DONE WITH TESTS!) (NOT CHECKED YET!)
 
   4.1 Applies when there are at least two associations between two classes, and one is a subset of the other.
 
@@ -84,7 +84,7 @@ The following text is a set of recommendations for the implementation of UML con
 
   6.3 When creating an association, make sure that there are no links in any other association that are mutually exclusive. If this is the case, raise an exception.
 
- 7. Own business constraint.
+ ### 7. Own business constraint. (INITIALLY DONE WITH TESTS!) (NOT CHECKED YET!)
 
   7.1. Can apply to an association, or to an attribute.
 

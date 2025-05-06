@@ -111,6 +111,30 @@ public class Main {
             for (Human believer: faith.getPriests()){
                 System.out.println((i++)+" priest : name="+believer.getName()+" ;surname="+believer.getSurname());
             }
+            //1.3 Act and Assert -> Removal mechanism exceptions
+
+            //1.3.a Removing the faith from human side as which is also managed faith:
+            //human1.removeFaith();
+
+            //1.3.b Removing the believer from faith side where human is priest:
+            //faith.removeBeliever(human2);
+
+            //1.4 Correct demotion from priesthood and then removal of the belief
+            System.out.println("Removal of faith\nState 1\t"+human2);
+            human2.removeManagedFaith();
+            System.out.println("State 2\t"+human2);
+            human2.removeFaith();
+            System.out.println("State 3\t"+human2);
+
+            //1.5 Wrong linking, where we don't have a human as a believer, but we want to have him as a priest:
+            //1.5.a From Human side (when he doesn't belief)
+//                human2.addManagedFaith(faith);
+            //1.5.b From faith side (when he is not believer of a faith
+//                faith.addPriest(human2);
+            //1.5.c When there is different religion as belief and in argument to managed Faith
+/*            Faith faith1 = new Faith("Christianity",true);
+            human2.addFaith(faith1);
+            human2.addManagedFaith(faith);*/
         }catch (Exception e){
             e.printStackTrace();
         }

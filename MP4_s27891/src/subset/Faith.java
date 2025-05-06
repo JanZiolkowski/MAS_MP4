@@ -95,9 +95,18 @@ public class Faith {
                 }
             }
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public boolean isMonoteistic() {
+        return isMonoteistic;
+    }
+
     /*
-    Getter for Belivers
-     */
+        Getter for Belivers
+         */
     public List<Human> getBelievers() {
         return new ArrayList<>(believers);
     }

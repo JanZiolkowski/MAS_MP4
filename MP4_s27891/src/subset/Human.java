@@ -75,8 +75,10 @@ public class Human {
     public void addManagedFaith(Faith managedBelief) throws SubsetConstraintException {
         if(managedBelief == null)
             throw new NullPointerException("Reference to managed belief cannot be null!");
+        if(belief == null)
+            throw new SubsetConstraintException("Human cannot become a priest if he doesn't belief!");
         if(managedBelief != belief)
-            throw new SubsetConstraintException("The believer cannot become a priest in faith which he does not belief!");
+            throw new SubsetConstraintException("Human cannot become a priest in "+managedBelief.getName()+" faith, because he believes in "+this.belief.getName()+"!");
         if(this.managedBelief == null){
             this.managedBelief = managedBelief;
             //Reverse Connection
@@ -115,12 +117,14 @@ public class Human {
         String s = "Human{" +
                 "name='" + name + '\'' +
                 ", surname='" + surname + '\'';
-        if(belief!=null)
+        if(belief!=null) {
             s += ", belief=" + belief;
 
-        if(managedBelief!=null)
-            s += ", managedBelief=" + managedBelief;
-
+            if (managedBelief != null)
+                s += ", managedBelief=" + managedBelief;
+        }else{
+            s += ", ATHEIST!";
+        }
         return s+'}';
     }
 }
