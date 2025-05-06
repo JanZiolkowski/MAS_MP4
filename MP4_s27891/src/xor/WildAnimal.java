@@ -1,5 +1,7 @@
 package xor;
 
+import subset.Faith;
+
 import java.time.LocalDateTime;
 
 /**
@@ -54,10 +56,55 @@ public class WildAnimal {
     public Zoo getZoo() {
         return zoo;
     }
+
+    /**
+     * Adding the link in one of the XOR associations.
+     * @param zoo - where animal is going to live and be watched by visitors
+     */
+    public void addWildLifeSanctuary(Zoo zoo){
+        if(zoo == null)
+            throw new NullPointerException("Reference to zoo cannot be null!");
+
+        if(NoReferences()){
+            this.zoo = zoo;
+            //Reverse Connection
+            if(!zoo.containsWildAnimal(this)){
+                zoo.addInhabitant(this);
+            }
+        }
+    }
+
     //Association Animal-WildlifeSanctuary
+
     public WildlifeSanctuary getSanctuary() {
         return sanctuary;
     }
-    //Association Check
-    public  Is
+
+    /**
+     * Adding the link in one of the XOR associations.
+     * @param wildlifeSanctuary - where animal is going to live an rest
+     */
+    public void addWildLifeSanctuary(WildlifeSanctuary wildlifeSanctuary){
+        if(wildlifeSanctuary == null)
+            throw new NullPointerException("Reference to wildlife sanctuary cannot be null!");
+
+        if(NoReferences()){
+            this.sanctuary = wildlifeSanctuary;
+            //Reverse Connection
+            if(!wildlifeSanctuary.containsWildAnimal(this)){
+                wildlifeSanctuary.addInhabitant(this);
+            }
+        }
+    }
+
+    /**
+     * Association check, which returns false if one of the reference points to some object
+     * @return If there are references to either zoo or wild life sanctuary.
+     */
+    public boolean NoReferences(){
+
+        if(this.sanctuary!=null || this.zoo != null)
+            return false;
+        return true;
+    }
 }

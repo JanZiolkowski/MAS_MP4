@@ -41,4 +41,10 @@ public class Zoo {
     public List<WildAnimal> getExhibits() {
         return new LinkedList<>(exhibits);
     }
+    public void addExhibit(WildAnimal wildAnimal){
+
+    }
+    public boolean containsWildAnimal(WildAnimal wa){
+        return this.exhibits.contains(wa);
+    }
 }

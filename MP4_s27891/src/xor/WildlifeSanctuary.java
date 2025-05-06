@@ -42,4 +42,10 @@ public class WildlifeSanctuary {
     public List<WildAnimal> getInhabitants() {
         return new LinkedList<>(inhabitants);
     }
+    public void addInhabitant(WildAnimal animal){
+
+    }
+    public boolean containsWildAnimal(WildAnimal wa){
+        return this.inhabitants.contains(wa);
+    }
 }
