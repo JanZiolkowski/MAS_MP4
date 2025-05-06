@@ -76,7 +76,7 @@ The following text is a set of recommendations for the implementation of UML con
 
   5.3. As part of the implementation, the check for uniqueness of the association in the constructor of the intermediate class should be removed.
 
-### 6. ‘XOR’ constraint.
+### 6. ‘XOR’ constraint. (DONE without TESTS! NEED TO DO!) (NOT CHECKED YET!)
 
   6.1 Applies to situations where a class is linked by at least two associations. Only one type of association among the associations marked ‘XOR’ can exist for a given object at any given time.
 
