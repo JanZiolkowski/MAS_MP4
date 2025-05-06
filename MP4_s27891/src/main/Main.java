@@ -22,14 +22,14 @@ public class Main {
         //1. For Attribute Constraints
         //AttributeConstraints();
         //2. For unique constraint
-        //UniqueConstraint();
+        UniqueConstraint();
         //3. For subset constraint:
         //SubsetConstraint();
 
         //4. Custom Business Constraint:
 //        CustomBusinessConstraint();
         //5. XOR Constraint
-        XORConstraint();
+        //XORConstraint();
 
         writeToFile(pathToSerializedFile);
     }
@@ -64,18 +64,17 @@ public class Main {
     }
     public static void UniqueConstraint(){
         try{
-
+            //1.Initialize - Remember this class is persitence,so uncomment, run , comment to save initialize and have them persitensly saved in extent:
+            /*GuildMember guildMember = GuildMember.CreateGuildMember("Bawar","Ania",1);
+            GuildMember guildMember1 = GuildMember.CreateGuildMember("Bambi", "Mira",2);*/
 
             System.out.println(GuildMember.getAllUniqueNicknames());
             List<GuildMember> gmList = (List<GuildMember>) GuildMember.getAllInstances(GuildMember.class);
-            //GuildMember glOld = gmList.get(0);
-           // glOld.removeGuildMember();
-//            glOld.setNickname("Bawar");
-//            GuildMember guildMember = GuildMember.CreateGuildMember("Bawar","Ania",1);
-//            System.out.println(GuildMember.getAllUniqueNicknames());
-//            guildMember.setNickname("Jana");
-//            GuildMember guildMember1 = GuildMember.CreateGuildMember("Bambi", "Mira",2);
+            //Exception Cases:
+            //1.Changing Name for one object, which the other has
             GuildMember.checkNickname("Bambi");
+            
+
         }catch (Exception e){
             e.printStackTrace();
         }
