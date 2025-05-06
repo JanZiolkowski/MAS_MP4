@@ -1,6 +1,5 @@
 package attributes_constraints;
 
-import main.Extentable;
 
 /**
  * This class will be used to show an example for static and dynamic constrains

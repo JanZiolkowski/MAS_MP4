@@ -16,11 +16,10 @@ public class GuildMember{
     private static Map<String,GuildMember> classExtentMap = new HashMap<>();
 
     private GuildMember(String nickname, String name, int level) {
-        super();
-        allUniqueNicknames.add(nickname);
-        this.nickname = nickname;
+
         this.name = name;
         this.level = level;
+        setNickname(nickname); //In this setter we include adding to extent
 
     }
     //A class method which is used first to check whether there is already an object
@@ -38,24 +37,28 @@ public class GuildMember{
         return null;
     }
 
-
+    /**
+     * In this setter, I ensure that both nickname is sanitized, nickname as field is set, but also
+     * object if it was previously instantiated, is removed from extentMap and added again with new nickname!
+     * @param nickname - unique attribute
+     */
     public void setNickname(String nickname) {
         checkNickname(nickname);
         String oldNickname = this.nickname;
         this.nickname = nickname;
         if(oldNickname !=null){
-            allUniqueNicknames.remove(oldNickname);
+            classExtentMap.remove(oldNickname);
         }
+        classExtentMap.put(nickname,this);
     }
     public static void checkNickname(String nickname){
-        //We need to call this to load a set
-        UniqueSetterLoader();
+
         if(nickname == null)
             throw new NullPointerException("The nickname cannot be null!");
         if(nickname.isBlank())
             throw new IllegalArgumentException("The nickname cannot be blank!");
         //In this check, we will check uniqness of the Nickname attribute
-        if(!allUniqueNicknames.isEmpty() & allUniqueNicknames.contains(nickname))
+        if(classExtentMap.get(nickname)!=null)
             throw new RuntimeException(String.format("There is already an Guild Member with this unique Nickname: (%s) !",nickname));
     }
 
@@ -95,13 +98,13 @@ public class GuildMember{
 
     public static List<String> getAllUniqueNicknames() {
         List<String> listOfUniqueNames = classExtentMap.entrySet().stream().map(x -> x.getKey()).collect(Collectors.toList());
-        if(classExtentMap.size() != setOfUniqueNames.size()){
+        if(classExtentMap.size() != listOfUniqueNames.size()){
             throw new RuntimeException("Some key not unique!");
         }
         return listOfUniqueNames;
     }
     public void removeGuildMember(){
-        //todo: remove
+        classExtentMap.remove(this.nickname);
     }
 
 

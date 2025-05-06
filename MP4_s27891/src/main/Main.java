@@ -60,14 +60,14 @@ public class Main {
     }
     public static void UniqueConstraint(){
         try{
-            //1.Initialize - Remember this class is persitence,so uncomment, run , comment to save initialize and have them persitensly saved in extent:
-            /*GuildMember guildMember = GuildMember.CreateGuildMember("Bawar","Ania",1);
-            GuildMember guildMember1 = GuildMember.CreateGuildMember("Bambi", "Mira",2);*/
+            //1.Initialize
+            GuildMember guildMember = GuildMember.CreateGuildMember("Bawar","Ania",1);
+            GuildMember guildMember1 = GuildMember.CreateGuildMember("Bambi", "Mira",2);
 
 
             //Exception Cases:
             //1.Changing Name for one object, which the other has
-            GuildMember.checkNickname("Bambi");
+            //GuildMember.checkNickname("Bambi");
 
 
         }catch (Exception e){
