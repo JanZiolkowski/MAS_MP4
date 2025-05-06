@@ -1,23 +1,19 @@
 package unique;
-import java.io.Serializable;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
-import main.Extentable;
+import java.util.*;
+import java.util.stream.Collectors;
 
 /**
  * This class will be used to show a 'unique' constraint.
  * Due to my general implementation, this class will be overriding methods from main.Extentable.
  */
-public class GuildMember extends Extentable implements Serializable {
+public class GuildMember{
     //This is a unique attribute
     private String nickname;
     //This will be an extent for this class, which for saving/retrival
     private String name;
     private int level;
     //Collection holding all values of unique attribute
-    private static Set<String> allUniqueNicknames = new HashSet<>();
+    private static Map<String,GuildMember> classExtentMap = new HashMap<>();
 
     private GuildMember(String nickname, String name, int level) {
         super();
@@ -30,7 +26,6 @@ public class GuildMember extends Extentable implements Serializable {
     //A class method which is used first to check whether there is already an object
     public static GuildMember CreateGuildMember(String nickname, String name, int level){
         try {
-            UniqueSetterLoader();
             //Validation before calling the constructor for the all values
             checkNickname(nickname);
             checkName(name);
@@ -98,36 +93,18 @@ public class GuildMember extends Extentable implements Serializable {
         return level;
     }
 
-    public static Set<String> getAllUniqueNicknames() {
-        UniqueSetterLoader();
-        return new HashSet<>(allUniqueNicknames);
+    public static List<String> getAllUniqueNicknames() {
+        List<String> listOfUniqueNames = classExtentMap.entrySet().stream().map(x -> x.getKey()).collect(Collectors.toList());
+        if(classExtentMap.size() != setOfUniqueNames.size()){
+            throw new RuntimeException("Some key not unique!");
+        }
+        return listOfUniqueNames;
     }
     public void removeGuildMember(){
-        removeFromExtent();
-    }
-    @Override
-    protected void removeFromExtent() {
-        super.removeFromExtent();
-        UniqueSetterLoader();
-        allUniqueNicknames.remove(this.nickname);
-
+        //todo: remove
     }
 
-    /**
-     * This method is only to ensure, that if the values aren't loaded after running again, the programme will reload values of nicknames to the set.
-     */
-    private static void UniqueSetterLoader(){
-        List<GuildMember> extent = (List<GuildMember>) GuildMember.getAllInstances(GuildMember.class);
-    if(extent!=null){
-        boolean ifValuesAreNotYetLoadedIntoSet = extent.size() > allUniqueNicknames.size();
 
-        if(ifValuesAreNotYetLoadedIntoSet){
-            for (GuildMember guildMember : extent){
-                allUniqueNicknames.add(guildMember.getNickname());
-            }
-        }
-    }
-    }
     @Override
     public String toString() {
         return "GuildMember{" +

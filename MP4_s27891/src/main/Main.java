@@ -14,10 +14,7 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        String pathToSerializedFile = "data.ser";
-        if(loadAll(pathToSerializedFile)){
-            System.out.println("File interacted with!");
-        }
+
         //Cases:
         //1. For Attribute Constraints
         //AttributeConstraints();
@@ -31,7 +28,6 @@ public class Main {
         //5. XOR Constraint
         //XORConstraint();
 
-        writeToFile(pathToSerializedFile);
     }
 
     public static void AttributeConstraints(){
@@ -68,12 +64,11 @@ public class Main {
             /*GuildMember guildMember = GuildMember.CreateGuildMember("Bawar","Ania",1);
             GuildMember guildMember1 = GuildMember.CreateGuildMember("Bambi", "Mira",2);*/
 
-            System.out.println(GuildMember.getAllUniqueNicknames());
-            List<GuildMember> gmList = (List<GuildMember>) GuildMember.getAllInstances(GuildMember.class);
+
             //Exception Cases:
             //1.Changing Name for one object, which the other has
             GuildMember.checkNickname("Bambi");
-            
+
 
         }catch (Exception e){
             e.printStackTrace();
@@ -217,39 +212,5 @@ public class Main {
         }
     }
 
-    //IO Extent
-
-    /**
-     * Loading from the File
-     * @param path - to the Serialized file with all extents
-     * @return whether the loading was successfully done or not!
-     */
-    static boolean loadAll(String path){
-        File file = new File(path);
-        try {
-            //Reading from the file
-            if (file.exists() && file.length() > 0) {
-                Extentable.readExtents(new ObjectInputStream(new FileInputStream(file)));
-            }
-        } catch (IOException | ClassNotFoundException e) {
-            System.out.println("Problem with IO or Class has not been found");
-            return false;
-        }
-        return true;
-    }
-
-    /**
-     * Saving to the File
-     * @param path - to the Serialized file with all extents
-     */
-    static void writeToFile(String path){
-        File file = new File(path);
-        try {
-            Extentable.writeExtentsAndStaticFields(new ObjectOutputStream(new FileOutputStream(file)));
-        } catch (IOException e) {
-            System.out.println("Something went wrong with saving to a file!");
-            e.printStackTrace();
-        }
-    }
 }
 
