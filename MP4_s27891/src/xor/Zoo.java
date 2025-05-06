@@ -38,13 +38,46 @@ public class Zoo {
         return country;
     }
     //Association Animal-Zoo
-    public List<WildAnimal> getExhibits() {
-        return new LinkedList<>(exhibits);
+    /**
+     Method for adding link Animal-Zoo with the checks for XOR conditions.
+     */
+    public void addExhibit(WildAnimal wildAnimal) throws MutuallyExclusiveAssociationException {
+        if(wildAnimal == null)
+            throw new NullPointerException("Reference to animal cannot be null!");
+        if(wildAnimal.isInSanctuary()){ //Animal cannot be in Sanctuary
+            throw new MutuallyExclusiveAssociationException("Animal is already present in different sanctuary, so we cannot add it to the Zoo!");
+        } else if (wildAnimal.isInZoo() & wildAnimal.getZoo()!=this) { //Animal cannot be in another Zoo
+            throw new MutuallyExclusiveAssociationException("The Zoo in which aleady is the animal is different!");
+        }else{
+            exhibits.add(wildAnimal);
+            if(!wildAnimal.isInZoo()){ //Reverse link mechanism: only when we don't have a reverse referencer in wild animal (because for example we invoked this method first)
+                wildAnimal.addZoo(this);
+            }
+        }
     }
-    public void addExhibit(WildAnimal wildAnimal){
 
+    /**
+     * Method for removal of the association between animal and zoo.
+     * @param wildAnimal - a reference to removed animal for zoo
+     */
+    public void removeExhibit(WildAnimal wildAnimal){
+        if(wildAnimal == null)
+            throw new NullPointerException("Reference to animal cannot be null!");
+        if(containsWildAnimal(wildAnimal)){
+            exhibits.remove(wildAnimal);
+            //Reverse Removal Mechanism:
+            if(wildAnimal.getZoo()==this){
+                wildAnimal.removeZoo();
+            }
+        }else{
+            throw new IllegalArgumentException("There is no such animal in the Sanctuary!");
+        }
     }
+
     public boolean containsWildAnimal(WildAnimal wa){
         return this.exhibits.contains(wa);
+    }
+    public List<WildAnimal> getExhibits() {
+        return new LinkedList<>(exhibits);
     }
 }

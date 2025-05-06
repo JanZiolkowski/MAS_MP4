@@ -39,13 +39,45 @@ public class WildlifeSanctuary {
         return country;
     }
     //Association Animal-WildlifeSanctuary
-    public List<WildAnimal> getInhabitants() {
-        return new LinkedList<>(inhabitants);
+    /**
+    Method for adding link WildAnimal - Wildlife sanctuary with checking the conditions for XOR
+     */
+    public void addInhabitant(WildAnimal wildAnimal) throws MutuallyExclusiveAssociationException {
+        if(wildAnimal == null)
+            throw new NullPointerException("Reference to animal cannot be null!");
+        if(wildAnimal.isInZoo()){//Animal can't be in a Zoo when we want to place him in a Sanctuary
+            throw new MutuallyExclusiveAssociationException("We cannot add animal to the sanctuary, because it is already in a Zoo");
+        } else if (wildAnimal.isInSanctuary() & wildAnimal.getSanctuary()!=this) { //The sanctuary musn't be different than those we add!
+            throw new MutuallyExclusiveAssociationException("Animal is already present in different sanctuary!");
+        }else{
+            inhabitants.add(wildAnimal);
+            if(!wildAnimal.isInSanctuary()){ //Reverse link reference mechanism for adding the reference in wild animal to the sanctuary!
+                wildAnimal.addWildLifeSanctuary(this);
+            }
+        }
     }
-    public void addInhabitant(WildAnimal animal){
 
+    /**
+     * Method for removal of the association between animal and sanctuary.
+     * @param wildAnimal - a reference to removed animal for sanctuary
+     */
+    public void removeInhabitant(WildAnimal wildAnimal){
+        if(wildAnimal == null)
+            throw new NullPointerException("Reference to animal cannot be null!");
+        if(containsWildAnimal(wildAnimal)){
+            inhabitants.remove(wildAnimal);
+            //Reverse Removal Mechanism:
+            if(wildAnimal.getSanctuary()==this){
+                wildAnimal.removeWildLifeSanctuary();
+            }
+        }else{
+            throw new IllegalArgumentException("There is no such animal in the Sanctuary!");
+        }
     }
     public boolean containsWildAnimal(WildAnimal wa){
         return this.inhabitants.contains(wa);
+    }
+    public List<WildAnimal> getInhabitants() {
+        return new LinkedList<>(inhabitants);
     }
 }

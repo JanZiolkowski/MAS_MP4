@@ -61,19 +61,41 @@ public class WildAnimal {
      * Adding the link in one of the XOR associations.
      * @param zoo - where animal is going to live and be watched by visitors
      */
-    public void addWildLifeSanctuary(Zoo zoo){
+    public void addZoo(Zoo zoo) throws MutuallyExclusiveAssociationException {
         if(zoo == null)
             throw new NullPointerException("Reference to zoo cannot be null!");
-
-        if(NoReferences()){
+        //Here I implement proper if statements, so exceptions can be thrown when there is already an association in place!
+        if(isInSanctuary()){
+            throw new MutuallyExclusiveAssociationException("We cannot add to a zoo, because the Animal is already in a Sanctuary!");
+        } else if (isInZoo()) {
+            throw new MutuallyExclusiveAssociationException("We cannot add to a zoo, because the Animal is already in a Zoo!");
+        }else{
             this.zoo = zoo;
             //Reverse Connection
             if(!zoo.containsWildAnimal(this)){
-                zoo.addInhabitant(this);
+                zoo.addExhibit(this);
+            }
+       }
+    }
+    /**
+     * Method for removing the link between Animal and WildlifeSanctuary, with reverse connection removal mechanism.
+     */
+    public void removeZoo(){
+        if(isInZoo()){
+            Zoo zoo = this.zoo;
+            this.zoo = null;
+            if(zoo.containsWildAnimal(this)){
+                zoo.removeExhibit(this);
             }
         }
     }
-
+    /**
+     * Method used in XOR constraint implementation
+     * @return whether Animal is in Zoo (has a reference to Zoo inside himself)
+     */
+    public boolean isInZoo(){
+        return this.zoo != null;
+    }
     //Association Animal-WildlifeSanctuary
 
     public WildlifeSanctuary getSanctuary() {
@@ -84,27 +106,43 @@ public class WildAnimal {
      * Adding the link in one of the XOR associations.
      * @param wildlifeSanctuary - where animal is going to live an rest
      */
-    public void addWildLifeSanctuary(WildlifeSanctuary wildlifeSanctuary){
+    public void addWildLifeSanctuary(WildlifeSanctuary wildlifeSanctuary) throws MutuallyExclusiveAssociationException {
         if(wildlifeSanctuary == null)
             throw new NullPointerException("Reference to wildlife sanctuary cannot be null!");
 
-        if(NoReferences()){
+        //Here I implement proper if statements, so exceptions can be thrown when there is already an association in place!
+        if(isInSanctuary()){
+            throw new MutuallyExclusiveAssociationException("We cannot add to a sanctuary, because the Animal is already in a Sanctuary!");
+        } else if (isInZoo()) {
+            throw new MutuallyExclusiveAssociationException("We cannot add to a sanctuary, because the Animal is already in a Zoo!");
+        }else{
             this.sanctuary = wildlifeSanctuary;
-            //Reverse Connection
+            //Reverse Connection:
             if(!wildlifeSanctuary.containsWildAnimal(this)){
                 wildlifeSanctuary.addInhabitant(this);
+            }
+        }
+
+    }
+
+    /**
+     * Method for removing the link between Animal and WildlifeSanctuary, with reverse connection removal mechanism.
+     */
+    public void removeWildLifeSanctuary(){
+        if(isInSanctuary()){
+            WildlifeSanctuary wildlifeSanctuary = this.sanctuary;
+            this.sanctuary = null;
+            if(wildlifeSanctuary.containsWildAnimal(this)){
+                wildlifeSanctuary.removeInhabitant(this);
             }
         }
     }
 
     /**
-     * Association check, which returns false if one of the reference points to some object
-     * @return If there are references to either zoo or wild life sanctuary.
+     * Method used in XOR constraint implementation
+     * @return whether Animal is in Wildlife Sanctuary  (has a reference to Wildlife Sanctuary inside himself)
      */
-    public boolean NoReferences(){
-
-        if(this.sanctuary!=null || this.zoo != null)
-            return false;
-        return true;
+    public boolean isInSanctuary(){
+        return this.sanctuary != null;
     }
 }
