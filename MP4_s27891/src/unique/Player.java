@@ -58,7 +58,7 @@ public class Player {
             throw new IllegalArgumentException("The nickname cannot be blank!");
         //In this check, we will check uniqness of the Nickname attribute
         if(classExtentMap.get(nickname)!=null)
-            throw new RuntimeException(String.format("There is already an Guild Member with this unique Nickname: (%s) !",nickname));
+            throw new RuntimeException(String.format("There is already an Player with this unique Nickname: (%s) !",nickname));
     }
 
     public void setName(String name) {
@@ -102,14 +102,14 @@ public class Player {
         }
         return listOfUniqueNames;
     }
-    public void removeGuildMember(){
+    public void removePlayer(){
         classExtentMap.remove(this.nickname);
     }
 
 
     @Override
     public String toString() {
-        return "GuildMember{" +
+        return "Player{" +
                 "nickname='" + nickname + '\'' +
                 ", name='" + name + '\'' +
                 ", level=" + level +

@@ -67,10 +67,13 @@ public class Main {
             //1.Changing unique attribute (nickname) for one object, which the other has (Exception Raised!)
 //            guildMember.setNickname("Bambi");
             //However if we change first Bambi then Bawar to Bambi there won't be a problem!
-            player1.setNickname("Wizzard");
+            player1.setNickname("Wizzy");
             player.setNickname("Bambi");
             //We can see all unique nicknames
+            System.out.println(Player.getAllUniqueNicknames());
 
+            //2. Of course we cannot instantiate new object with those nicknames in useL
+//            Player newPlayer = Player.CreateGuildMember("Wizzy","Jan",5);
 
         }catch (Exception e){
             e.printStackTrace();
