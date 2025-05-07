@@ -1,4 +1,5 @@
-package unique_and_bag;
+package unique_and_history;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -26,6 +27,7 @@ public class Player {
         this.name = name;
         this.level = level;
         setNickname(nickname); //In this setter we include adding to extent
+        positionsInGuildsWithHistory = new LinkedList<>();
 
     }
     //A class method which is used first to check whether there is already an object
@@ -80,7 +82,6 @@ public class Player {
 
 
     }
-
     public void setLevel(int level) {
         checkLevel(level);
         this.level = level;
@@ -101,7 +102,7 @@ public class Player {
     public int getLevel() {
         return level;
     }
-
+    //(UniqueConstraintImplementation)
     public static List<String> getAllUniqueNicknames() {
         List<String> listOfUniqueNames = classExtentMap.entrySet().stream().map(x -> x.getKey()).collect(Collectors.toList());
         if(classExtentMap.size() != listOfUniqueNames.size()){
@@ -109,11 +110,39 @@ public class Player {
         }
         return listOfUniqueNames;
     }
-    public void removePlayer(){
-        classExtentMap.remove(this.nickname);
+    //(HistoryConstraintImplementation)
+    public List<Position> getPositionsInGuildsWithHistory() {
+        return new ArrayList<>(positionsInGuildsWithHistory);
     }
 
 
+    public Position createPosition(String name, LocalDateTime startDate,Guild guild){
+         return Position.CreatePosition( name,  startDate, this, guild);
+    }
+    /**
+     * Method used to check whether from all position there is some current position
+     */
+    public boolean hasCurrentPosition(){
+        if(positionsInGuildsWithHistory!=null & !positionsInGuildsWithHistory.isEmpty()){
+            return positionsInGuildsWithHistory.stream().anyMatch(Position::isCurrentPositionOfPlayer);
+        }
+        return false;
+    }
+    public void linkPlayerToPosition(Position position){
+        if(position!=null & position.getPlayer()==this & !positionsInGuildsWithHistory.contains(position)){
+            positionsInGuildsWithHistory.add(position);
+        }
+    }
+
+    /**
+     * Removal method! //TODO:
+     */
+    public void removePlayer(){
+        //removing references //todo: remove all four references between objects
+
+        //For the unique constraint removal (from extent)
+        classExtentMap.remove(this.nickname);
+    }
     @Override
     public String toString() {
         return "Player{" +

@@ -3,7 +3,9 @@ package main;
 import attributes_constraints.Car;
 import subset.Faith;
 import subset.Human;
-import unique_and_bag.Player;
+import unique_and_history.Guild;
+import unique_and_history.Player;
+import unique_and_history.Position;
 import xor.WildAnimal;
 import xor.WildlifeSanctuary;
 import xor.Zoo;
@@ -21,11 +23,14 @@ public class Main {
         //3. For subset constraint:
         //SubsetConstraint();
 
-        //4. Custom Business Constraint:
-//        CustomBusinessConstraint();
-        //5. XOR Constraint
+
+        //5.History Constraint:
+        HistoryConstraint();
+        //6. XOR Constraint
         //XORConstraint();
 
+        //7. Custom Business Constraint:
+//        CustomBusinessConstraint();
     }
 
     public static void AttributeConstraints(){
@@ -59,7 +64,7 @@ public class Main {
     public static void UniqueConstraint(){
         try{
             //1.Initialize
-            Player player = Player.CreatePlayer("Bawar","Ania",1);
+            Player player = Player.CreatePlayer("Bawar","Anna",1);
             Player player1 = Player.CreatePlayer("Bambi", "Mira",2);
 
 
@@ -144,7 +149,23 @@ public class Main {
             e.printStackTrace();
         }
     }
+    public static void HistoryConstraint(){
 
+        Player player = Player.CreatePlayer("Zizi","Yana",1);
+        Guild guild = new Guild("Friendly guild");
+
+        Position position = player.createPosition("Accountant",LocalDateTime.now().minusMonths(6),guild);
+        System.out.println(position.isCurrentPositionOfPlayer());
+        //Exception case -> Test if creating new position while one is occupied is throwing exception
+        //Position position_exception = guild.createPosition("Accountant",LocalDateTime.now(),player);
+        //However if we set end date
+        LocalDateTime dateTime = LocalDateTime.now().minusMonths(5);
+        position.setEndDate(dateTime);
+        Position position_new = guild.createPosition("Guard",LocalDateTime.now().minusMonths(2),player);
+        position_new.setStartDate(LocalDateTime.now().minusMonths(1));
+        position_new.setStartDate(position_new.getStartDate().minusMonths(1));
+        position.setEndDate(position.getEndDate().plusMonths(1));
+    }
     public static void CustomBusinessConstraint(){
         try {
             Human human;

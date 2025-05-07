@@ -1,5 +1,7 @@
-package unique_and_bag;
+package unique_and_history;
 
+import java.time.LocalDateTime;
+import java.util.LinkedList;
 import java.util.List;
 //TODO: IDEA FOR ORDERED HERE?
 public class Guild {
@@ -11,6 +13,7 @@ public class Guild {
 
     public Guild(String name) {
         setName(name);
+        positionsWithHistory=new LinkedList<>();
     }
 
     public void setName(String name) {
@@ -27,5 +30,14 @@ public class Guild {
 
     public List<Position> getPositionsWithHistory() {
         return positionsWithHistory;
+    }
+
+    public Position createPosition(String name, LocalDateTime startDate, Player player){
+        return Position.CreatePosition( name,  startDate, player, this);
+    }
+    public void linkGuildToPosition(Position position){
+        if(position!=null & position.getGuild()==this & !positionsWithHistory.contains(position)){
+            positionsWithHistory.add(position);
+        }
     }
 }
