@@ -2,6 +2,7 @@ package unique_and_history;
 
 import javax.management.relation.RoleInfoNotFoundException;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
 
@@ -71,7 +72,7 @@ public class Position {
                 List<Position> listOfPositionsForPlayer = player.getPositionsInGuildsWithHistory();
                 for (Position position : listOfPositionsForPlayer){
                     if(!position.getEndDate().isBefore(startDate)){
-                        throw new IllegalArgumentException("The startDate of new Position must be after all end Dates ");
+                        throw new IllegalArgumentException("The startDate attribute of the new position must be after all of the end dates!\nWe can't create new Position, which has startDate before or at exactly the same time as the last endDate of position!");
                     }
                 }
             }
@@ -130,12 +131,12 @@ public class Position {
 
     /**
      * Setter for end date, which is important for history as both current positions of the Guild Members.
-     * @param endDate
+     * @param newEndDate
      */
     public void setEndDate(LocalDateTime newEndDate) {
         //WE DONT HAVE A CHECK FOR NULL,BECAUSE NULL REFERENCE TO END DATE MEANS THE POSITION IS CURRENT!
         if(newEndDate.isAfter(startDate)){ //We need to check, whether end date which we want to set is after start date!
-            boolean ifTheEndDateExceedsAtLeastOneStartDateOfNextPositions = player.getPositionsInGuildsWithHistory().stream().filter( x -> x.getStartDate().isAfter(this.startDate)).anyMatch(x -> !newEndDate.isBefore(x.getEndDate()));
+            boolean ifTheEndDateExceedsAtLeastOneStartDateOfNextPositions = player.getPositionsInGuildsWithHistory().stream().filter( x -> x.getStartDate().isAfter(this.startDate)).anyMatch(x -> !newEndDate.isBefore(x.getStartDate()));
             if(ifTheEndDateExceedsAtLeastOneStartDateOfNextPositions){
                 throw new RuntimeException("We can't set a end date that is overlapping with other positions ");
             }
@@ -174,6 +175,20 @@ public class Position {
         return endDate==null;
     }
 
+    @Override
+    public String toString() {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
+        String stringRep = "Position{" +
+                "name='" + name + '\'' +
+                ", startDate=" + startDate.format(formatter);
+        if(endDate!=null){
+            stringRep+=", endDate=" + endDate.format(formatter);
+        }
+        stringRep+=", player=" + player.getName() +
+                ", guild=" + guild.getName() +
+                '}';
+        return stringRep;
 
 
+    }
 }

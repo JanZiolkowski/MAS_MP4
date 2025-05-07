@@ -150,21 +150,31 @@ public class Main {
         }
     }
     public static void HistoryConstraint(){
+        try {
+            LocalDateTime dateTimeNow = LocalDateTime.now();
+            System.out.println("Current default time: " + dateTimeNow);
+            Player player = Player.CreatePlayer("Zizi", "Yana", 1);
+            Guild guild = new Guild("Friendly guild");
 
-        Player player = Player.CreatePlayer("Zizi","Yana",1);
-        Guild guild = new Guild("Friendly guild");
+            Position position = player.createPosition("Accountant", dateTimeNow.minusDays(14), guild);
+            //We can see output true: It is current position until we add end date!
+            System.out.println(position.isCurrentPositionOfPlayer());
+            //Exception case -> Test if creating new position while one is occupied is throwing exception
+            Position position_exception = guild.createPosition("Accountant", LocalDateTime.now(), player);
+            //However if we set end date
 
-        Position position = player.createPosition("Accountant",LocalDateTime.now().minusMonths(6),guild);
-        System.out.println(position.isCurrentPositionOfPlayer());
-        //Exception case -> Test if creating new position while one is occupied is throwing exception
-        //Position position_exception = guild.createPosition("Accountant",LocalDateTime.now(),player);
-        //However if we set end date
-        LocalDateTime dateTime = LocalDateTime.now().minusMonths(5);
-        position.setEndDate(dateTime);
-        Position position_new = guild.createPosition("Guard",LocalDateTime.now().minusMonths(2),player);
-        position_new.setStartDate(LocalDateTime.now().minusMonths(1));
-        position_new.setStartDate(position_new.getStartDate().minusMonths(1));
-        position.setEndDate(position.getEndDate().plusMonths(1));
+            position.setEndDate(dateTimeNow.minusDays(10));
+            Position position_new = guild.createPosition("Guard", LocalDateTime.now().minusMonths(2), player);
+            System.out.println(position);
+            System.out.println(position_new);
+            position_new.setStartDate(dateTimeNow.minusDays(8));
+            position_new.setEndDate(dateTimeNow.minusDays(6));
+            position.setEndDate(dateTimeNow.minusDays(8));
+            System.out.println(position);
+            System.out.println(position_new);
+        }catch (Exception e){
+            e.printStackTrace();
+        }
     }
     public static void CustomBusinessConstraint(){
         try {
