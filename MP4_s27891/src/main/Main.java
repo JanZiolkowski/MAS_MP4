@@ -17,20 +17,24 @@ public class Main {
 
         //Cases:
         //1. For Attribute Constraints
-        //AttributeConstraints();
+        System.out.println("1. For Attribute Constraints:-------------------------");
+        AttributeConstraints();
+        System.out.println("2. For unique constraint-----------------------------");
         //2. For unique constraint
         UniqueConstraint();
         //3. For subset constraint:
-        //SubsetConstraint();
+        System.out.println("3. For subset constraint:-------------------------");
+        SubsetConstraint();
 
-
-        //5.History Constraint:
-        HistoryConstraint();
+        System.out.println("4. For ordered constraint:-------------------------");
+        //TODO:ORDERED
+        System.out.println("5. For history constraint with Custom Business:-------------------------");
+        HistoryConstraintWithCustomBusiness();
         //6. XOR Constraint
-        //XORConstraint();
+        System.out.println("5. For XOR constraint:-------------------------");
+        XORConstraint();
 
-        //7. Custom Business Constraint:
-//        CustomBusinessConstraint();
+
     }
 
     public static void AttributeConstraints(){
@@ -38,22 +42,25 @@ public class Main {
 //            Proper Usage Case:
             Car car = new Car(25, "PL4200U");
             System.out.println("Created car:"+car);
+            System.out.println("Setting new milage to 50!");
             car.setMileage(50);
-            System.out.println("With increased milage"+ car);
+            System.out.println("With increased milage: \t"+ car);
+            System.out.println("Reregistering license plate to JA3413K...");
             car.setLicensePlate("JA3413K");
-            System.out.println("With registered licencePlate"+car);
+            System.out.println("With registered licencePlate: \t"+car);
+            System.out.println("");
 
-
+/*       //   Exception Block (Do not uncomment, if only positive cases!)
 //            Case for invalid argument for mileage at instantiation (static constrain not satisfied!)
-//            Car car = new Car(-1,"WT5211L");
+            Car car = new Car(-1,"WT5211L");
 
 //            Case for invalid format of license plate (static constraint not satisfied!)
-//            Car car = new Car(10,"Ks123K");
+            Car car = new Car(10,"Ks123K");
 
 //            Case for invalid argument for mileage, when we want to set mileage, but lower than it already is!
-//                Car car = new Car(1,"WT3240J");
-//                car.setMileage(2);
-//                car.setMileage(1);
+                Car car = new Car(1,"WT3240J");
+                car.setMileage(2);
+                car.setMileage(1);*/
         }catch (IllegalArgumentException | NullPointerException e){
             e.printStackTrace();
         }catch (Exception e){
@@ -66,16 +73,15 @@ public class Main {
             //1.Initialize
             Player player = Player.CreatePlayer("Bawar","Anna",1);
             Player player1 = Player.CreatePlayer("Bambi", "Mira",2);
+            System.out.println("We create two players:\n"+player+"\n"+player1);
 
-
-            //Exception Cases:
-            //1.Changing unique attribute (nickname) for one object, which the other has (Exception Raised!)
-//            guildMember.setNickname("Bambi");
-            //However if we change first Bambi then Bawar to Bambi there won't be a problem!
+            System.out.println("However, we cannot change to Annas nickname to Bambi, because we would get an exception. However we could first change Mira's and then Anna's:");
             player1.setNickname("Wizzy");
+            System.out.println("Mira with new nickname: "+ player1);
             player.setNickname("Bambi");
+            System.out.println("And Anna with old Mira's nickname: "+player);
             //We can see all unique nicknames
-            System.out.println(Player.getAllUniqueNicknames());
+            System.out.println("Final unique nicknames: "+Player.getAllUniqueNicknames());
 
             //2. Of course we cannot instantiate new object with those nicknames in useL
 //            Player newPlayer = Player.CreateGuildMember("Wizzy","Jan",5);
@@ -93,14 +99,20 @@ public class Main {
             Human human1 = new Human("Alice","Smithness");
             Human human2 = new Human("John","Low");
             Faith faith = new Faith("Buddism",false);
-
+            System.out.println("Before believing:");
+            System.out.println(human);
+            System.out.println(human1);
+            System.out.println(human2);
             //1.1.a Link believers
-
+            System.out.println("\nAwakaning of faith!");
             faith.addBeliver(human);
             human1.addFaith(faith);
             human2.addFaith(faith);
-
+            System.out.println(human);
+            System.out.println(human1);
+            System.out.println(human2);
             //1.2 Link priests
+            System.out.println("\nSome are getting promoted to priests!");
 
             faith.addPriest(human1);
             human2.addManagedFaith(faith);
@@ -124,32 +136,34 @@ public class Main {
             //1.3 Act and Assert -> Removal mechanism exceptions
 
             //1.3.a Removing the faith from human side as which is also managed faith:
-            //human1.removeFaith();
+            //human1.removeFaith(); //Don't uncomment code in places if you want only positive cases!
 
             //1.3.b Removing the believer from faith side where human is priest:
-            //faith.removeBeliever(human2);
+            //faith.removeBeliever(human2); //Don't uncomment code in places if you want only positive cases!
 
             //1.4 Correct demotion from priesthood and then removal of the belief
-            System.out.println("Removal of faith\nState 1\t"+human2);
+            System.out.println("Slowly John starts to question his faith:\nState 1 - priest:\t"+human2);
             human2.removeManagedFaith();
-            System.out.println("State 2\t"+human2);
+            System.out.println("State 2 - believer:\t"+human2);
             human2.removeFaith();
-            System.out.println("State 3\t"+human2);
+            System.out.println("State 3 - again atheist:\t"+human2);
 
             //1.5 Wrong linking, where we don't have a human as a believer, but we want to have him as a priest:
             //1.5.a From Human side (when he doesn't belief)
-//                human2.addManagedFaith(faith);
+//                human2.addManagedFaith(faith); //Don't uncomment code in places if you want only positive cases!
             //1.5.b From faith side (when he is not believer of a faith
-//                faith.addPriest(human2);
-            //1.5.c When there is different religion as belief and in argument to managed Faith
-/*            Faith faith1 = new Faith("Christianity",true);
+//                faith.addPriest(human2); //Don't uncomment code in places if you want only positive cases!
+            //1.6 Reconversion
+            Faith faith1 = new Faith("Christianity",true); //Don't uncomment code in places if you want only positive cases!
             human2.addFaith(faith1);
-            human2.addManagedFaith(faith);*/
+            System.out.println("John reconverts to christianity: "+human2);
+            human2.addManagedFaith(faith1);
+            System.out.println("Then he becomes the priest: "+human2);
         }catch (Exception e){
             e.printStackTrace();
         }
     }
-    public static void HistoryConstraint(){
+    public static void HistoryConstraintWithCustomBusiness(){
         try {
             LocalDateTime dateTimeNow = LocalDateTime.now();
             System.out.println("Current default time: " + dateTimeNow);
@@ -158,8 +172,9 @@ public class Main {
 
             Position position = player.createPosition("Accountant", dateTimeNow.minusDays(14), guild);
             //We can see output true: It is current position until we add end date!
-            System.out.println(position.isCurrentPositionOfPlayer());
-            //(Exception!) Test if creating new position while one is occupied is throwing exception
+            System.out.println("\tIs the position current?\t"+ position.isCurrentPositionOfPlayer());
+            System.out.println("\tIt is because we didn't defined our endDate yet: "+ position.getEndDate());
+            //(Exception!) Negative Test if creating new position while one is occupied is throwing exception
             //Position position_exception = guild.createPosition("Accountant", LocalDateTime.now(), player);
 
             //However if we set end date
@@ -175,37 +190,12 @@ public class Main {
             position_new.setEndDate(dateTimeNow.minusDays(6));
             System.out.println("Afer change of start date and end date:\t"+position_new);
             //(Exception!)Here we will want to move first position endDate to the future, but we overlapped with the start date of position_new hence we get an exception!
-//            position.setEndDate(dateTimeNow.minusDays(8));
+//            position.setEndDate(dateTimeNow.minusDays(8)); //Don't uncomment code in places if you want only positive cases!
             //But if we want to try it to day ago (which is old starting point of position_new, we wont cause an error!
             position.setEndDate(dateTimeNow.minusDays(9));
             System.out.println("State at the end!");
             System.out.println(position);
             System.out.println(position_new);
-        }catch (Exception e){
-            e.printStackTrace();
-        }
-    }
-    public static void CustomBusinessConstraint(){
-        try {
-            Human human;
-            //1. First case -> Error: When we have exception of wrongly done attributes in constructor!
-//            human = new Human("Jan", "Jan");
-
-            //Initialization of human variable shared between 2nd and 3rd case:
-            human = new Human("Jan","Ziolkowski");
-            //2. Second case -> Error: When we try to set same name or surname as object has (uncomment either a) or b) to check subcase!)
-
-            //a) using setter for name with the argument the same as current surname
-            //human.setName("Ziolkowski");
-            //b) using setter for surname with the argument the same as current name
-            //human.setSurname("Jan");
-
-            //3. Just regex rule, which is that name or either surname needs to start with capital letter and at least has 3 characters in total and of course only letters are enabled
-            //a)Too short name
-            //human.setName("Wa");
-            //b)No capital letter
-            //human.setSurname("zas");
-
         }catch (Exception e){
             e.printStackTrace();
         }
@@ -218,24 +208,37 @@ public class Main {
             WildAnimal chimpanzee = new WildAnimal("Kong","Chimpanzee", LocalDateTime.now().minusMonths(5));
             Zoo warsawZoo = new Zoo("Warsaw Zoo","Poland");
             WildlifeSanctuary brazilSanctuary = new WildlifeSanctuary("Amazon Sanctuary","Brazil");
+            System.out.println("New Animals");
+            System.out.println("1)\t"+monkey);
+            System.out.println("2)\t"+chimpanzee);
+            System.out.println("\t Zoo: "+warsawZoo);
+            System.out.println("\tSanctuary: "+brazilSanctuary);
             //Act
             //Adding both animals to warsawZoo in 2 different ways
+            System.out.println("Assigning animals to Zoo...");
             monkey.addZoo(warsawZoo);
             warsawZoo.addExhibit(chimpanzee);
             //Displaying that they are in warsawZoo
             System.out.println("Animals in "+warsawZoo+" :");
-            warsawZoo.getExhibits().forEach(x -> System.out.println(x));
+
+            warsawZoo.getExhibits().forEach(x -> System.out.println("\t"+x));
 
             //For now let's transfer chimpanzee to sanctuary:
             //First we remove reference
+            System.out.println("Removing from Zoo...");
             chimpanzee.removeZoo();
-
+            System.out.println("Assigning to the sanctuary....");
             brazilSanctuary.addInhabitant(chimpanzee); // or chimpanzee.addWildLifeSanctuary(brazilSanctuary);
 
-            System.out.println("Animals in sanctuary "+brazilSanctuary+" :");
-            brazilSanctuary.getInhabitants().forEach(x -> System.out.println(x));
+            System.out.println("Displaying again Animals in "+warsawZoo+" :");
 
-            //Exceptions Cases Testing
+            warsawZoo.getExhibits().forEach(x -> System.out.println("\t"+x));
+
+            System.out.println("Animals in "+brazilSanctuary+" :");
+
+            brazilSanctuary.getInhabitants().forEach(x -> System.out.println("\t"+x));
+
+            //Exceptions Cases Testing //Don't uncomment code in places if you want only positive cases!
             //1. I want to reassign monkey to sanctuary, but it is still in association with Zoo, hence there will be an custom exception raised!
 //            monkey.addWildLifeSanctuary(brazilSanctuary);
             //2. The same for chimpanzee, but other way round, however exception is the same custom type (MutuallyExclusiveAssociationException), but the message is different

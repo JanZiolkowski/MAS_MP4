@@ -133,13 +133,22 @@ public class Player {
             positionsInGuildsWithHistory.add(position);
         }
     }
+    //Dereference one position
+    public void dereferencePosition(Position position){
+        if(position !=null &  positionsInGuildsWithHistory.contains(position)){
+            positionsInGuildsWithHistory.remove(position);
+            position.deletePosition();
+        }
+    }
 
     /**
      * Removal method! //TODO:
      */
     public void removePlayer(){
         //removing references //todo: remove all four references between objects
-
+        for(Position p : positionsInGuildsWithHistory){
+            dereferencePosition(p);
+        }
         //For the unique constraint removal (from extent)
         classExtentMap.remove(this.nickname);
     }

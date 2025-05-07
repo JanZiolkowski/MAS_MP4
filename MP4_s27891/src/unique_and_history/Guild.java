@@ -1,6 +1,7 @@
 package unique_and_history;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 //TODO: IDEA FOR ORDERED HERE?
@@ -29,7 +30,7 @@ public class Guild {
     }
 
     public List<Position> getPositionsWithHistory() {
-        return positionsWithHistory;
+        return new ArrayList<>(positionsWithHistory);
     }
 
     public Position createPosition(String name, LocalDateTime startDate, Player player){
@@ -38,6 +39,14 @@ public class Guild {
     public void linkGuildToPosition(Position position){
         if(position!=null & position.getGuild()==this & !positionsWithHistory.contains(position)){
             positionsWithHistory.add(position);
+        }
+    }
+
+    //Dereference one position
+    public void dereferencePosition(Position position){
+        if(position !=null &  positionsWithHistory.contains(position)){
+            positionsWithHistory.remove(position);
+            position.deletePosition();
         }
     }
 }

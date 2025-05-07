@@ -145,6 +145,21 @@ public class Position {
             throw new IllegalArgumentException("We cannot set an end date before the start date!");
         }
     }
+    //Dereference:
+    public void deletePosition(){
+        if(player!=null && player.getPositionsInGuildsWithHistory().contains(this)){
+            player.dereferencePosition(this);
+        }
+        if(guild!=null && guild.getPositionsWithHistory().contains(this)){
+            guild.dereferencePosition(this);
+        }
+
+        if(player!=null && guild != null){
+            this.player=null;
+            this.guild=null;
+
+        }
+    }
     //Getters:
     public String getName() {
         return name;
