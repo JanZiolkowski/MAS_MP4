@@ -3,7 +3,7 @@ package main;
 import attributes_constraints.Car;
 import subset.Faith;
 import subset.Human;
-import unique.Player;
+import unique_and_bag.Player;
 import xor.WildAnimal;
 import xor.WildlifeSanctuary;
 import xor.Zoo;
@@ -59,8 +59,8 @@ public class Main {
     public static void UniqueConstraint(){
         try{
             //1.Initialize
-            Player player = Player.CreateGuildMember("Bawar","Ania",1);
-            Player player1 = Player.CreateGuildMember("Bambi", "Mira",2);
+            Player player = Player.CreatePlayer("Bawar","Ania",1);
+            Player player1 = Player.CreatePlayer("Bambi", "Mira",2);
 
 
             //Exception Cases:

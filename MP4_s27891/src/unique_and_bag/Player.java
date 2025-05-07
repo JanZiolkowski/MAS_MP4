@@ -1,4 +1,4 @@
-package unique;
+package unique_and_bag;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -22,7 +22,7 @@ public class Player {
 
     }
     //A class method which is used first to check whether there is already an object
-    public static Player CreateGuildMember(String nickname, String name, int level){
+    public static Player CreatePlayer(String nickname, String name, int level){
         try {
             //Validation before calling the constructor for the all values
             checkNickname(nickname);
