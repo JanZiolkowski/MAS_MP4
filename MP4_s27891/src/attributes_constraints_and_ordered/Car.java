@@ -27,7 +27,7 @@ public class Car {
         if(mileage <0)
                 throw new IllegalArgumentException("(Static Constraint)The mileage cannot be negative!");
         //This is if statement responsible for dynamic constraint!
-        if(this.mileage < mileage){
+        if(this.mileage <= mileage){
         this.mileage = mileage;}
         else{
             throw new IllegalArgumentException("(Dynamic constraint)The new milage cannot be lower, than current one!");

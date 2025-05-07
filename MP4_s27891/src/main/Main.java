@@ -40,7 +40,7 @@ public class Main {
     public static void AttributeConstraints(){
         try{
 //            Proper Usage Case:
-            Car car = new Car(25, "PL4200U");
+            Car car = new Car(0, "PL4200U");
             System.out.println("Created car:"+car);
             System.out.println("Setting new milage to 50!");
             car.setMileage(50);
