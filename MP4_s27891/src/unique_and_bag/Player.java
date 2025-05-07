@@ -6,13 +6,20 @@ import java.util.stream.Collectors;
  * This class will be used to show a 'unique' constraint.
  */
 public class Player {
-    //This is a unique attribute
+    /**
+     * (UniqueConstraintImplementation)This is a unique attribute
+     */
     private String nickname;
-    //This will be an extent for this class, which for saving/retrival
     private String name;
     private int level;
-    //Collection holding all values of unique attribute
+    /**
+     * (UniqueConstraintImplementation)Collection holding all values of unique attribute
+     */
     private static Map<String, Player> classExtentMap = new HashMap<>();
+    /**
+     * (HistoryConstraintImplementation) Collection which will hold values for the Positions
+     */
+    private List<Position> positionsInGuildsWithHistory;
 
     private Player(String nickname, String name, int level) {
 
