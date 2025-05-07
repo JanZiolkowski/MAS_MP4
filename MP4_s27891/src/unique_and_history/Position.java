@@ -66,7 +66,7 @@ public class Position {
         if(!player.getPositionsInGuildsWithHistory().isEmpty()){
             //(Player Relation to Position Validation)If player has current position, we throw an exception
             if(player.hasCurrentPosition()){
-                throw new RuntimeException("The player has a current position!");
+                throw new RuntimeException("The player has a current position which does not have end date!\n First using setter give end date and after that create new Position!");
             }else{
                 //(Value validation with current history positions) We have to check, whether all endDates are before the startDate of new Position!
                 List<Position> listOfPositionsForPlayer = player.getPositionsInGuildsWithHistory();
@@ -138,7 +138,7 @@ public class Position {
         if(newEndDate.isAfter(startDate)){ //We need to check, whether end date which we want to set is after start date!
             boolean ifTheEndDateExceedsAtLeastOneStartDateOfNextPositions = player.getPositionsInGuildsWithHistory().stream().filter( x -> x.getStartDate().isAfter(this.startDate)).anyMatch(x -> !newEndDate.isBefore(x.getStartDate()));
             if(ifTheEndDateExceedsAtLeastOneStartDateOfNextPositions){
-                throw new RuntimeException("We can't set a end date that is overlapping with other positions ");
+                throw new RuntimeException("We can't set a end date that is overlapping with other positions. Value causing error: "+newEndDate);
             }
             this.endDate = newEndDate;
         }else{

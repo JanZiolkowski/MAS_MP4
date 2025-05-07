@@ -159,17 +159,26 @@ public class Main {
             Position position = player.createPosition("Accountant", dateTimeNow.minusDays(14), guild);
             //We can see output true: It is current position until we add end date!
             System.out.println(position.isCurrentPositionOfPlayer());
-            //Exception case -> Test if creating new position while one is occupied is throwing exception
-            Position position_exception = guild.createPosition("Accountant", LocalDateTime.now(), player);
-            //However if we set end date
+            //(Exception!) Test if creating new position while one is occupied is throwing exception
+            //Position position_exception = guild.createPosition("Accountant", LocalDateTime.now(), player);
 
+            //However if we set end date
             position.setEndDate(dateTimeNow.minusDays(10));
-            Position position_new = guild.createPosition("Guard", LocalDateTime.now().minusMonths(2), player);
+            //And create again it works!
+            Position position_new = guild.createPosition("Guard", dateTimeNow.minusDays(9), player);
+
+            //Let's look at our objects:
             System.out.println(position);
             System.out.println(position_new);
+            //We see that in new position we don't have end date, so this is our new current position
             position_new.setStartDate(dateTimeNow.minusDays(8));
             position_new.setEndDate(dateTimeNow.minusDays(6));
-            position.setEndDate(dateTimeNow.minusDays(8));
+            System.out.println("Afer change of start date and end date:\t"+position_new);
+            //(Exception!)Here we will want to move first position endDate to the future, but we overlapped with the start date of position_new hence we get an exception!
+//            position.setEndDate(dateTimeNow.minusDays(8));
+            //But if we want to try it to day ago (which is old starting point of position_new, we wont cause an error!
+            position.setEndDate(dateTimeNow.minusDays(9));
+            System.out.println("State at the end!");
             System.out.println(position);
             System.out.println(position_new);
         }catch (Exception e){
