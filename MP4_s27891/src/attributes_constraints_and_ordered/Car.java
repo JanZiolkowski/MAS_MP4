@@ -1,17 +1,24 @@
-package attributes_constraints;
+package attributes_constraints_and_ordered;
 
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.LinkedList;
+import java.util.List;
 
 /**
  * This class will be used to show an example for static and dynamic constrains
- * When it comes to reusal of setLicensePlate, it makes sense because sometimes there are temporary license plates or they have to reregistered due to resons like (lost license plate, change in ownership).
+ * When it comes to reusal of setLicensePlate, it makes sense because sometimes there are temporary license plates or they have to be re-registered due to reasons like (lost license plate, change in ownership).
  */
 public class Car {
     private int mileage;
     private String licensePlate;
+    private static List<Car> extentCars = new LinkedList<>();
 
     public Car(int mileage, String licensePlate) throws Exception {
         setLicensePlate(licensePlate);
         setMileage(mileage);
+        extentCars.add(this);
 
     }
     //setter for Milage with conditions
@@ -49,6 +56,27 @@ public class Car {
         return licensePlate;
     }
 
+    /**
+     * This method is removal from extent
+     */
+    public void towCar(){
+        mileage = 0;
+        licensePlate = null;
+        extentCars.remove(this);
+    }
+
+    public static List<Car> getExtentCars() {
+        return new ArrayList<>(extentCars);
+    }
+
+    /**
+     * This method is implementation of ordered constraint, which implies that by this getter we get ordered Extent of Car class by the Mileage.
+     * @return
+     */
+    public static List<Car> getCarsSortedByMilage(){
+        Comparator<Car> sortByMileageAscending = Comparator.comparing(Car::getMileage);
+        return extentCars.stream().sorted(sortByMileageAscending).toList();
+    }
     @Override
     public String toString() {
         return "Car{" +

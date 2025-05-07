@@ -151,6 +151,8 @@ public class Player {
         }
         //For the unique constraint removal (from extent)
         classExtentMap.remove(this.nickname);
+        this.name=null;
+        this.nickname=null;
     }
     @Override
     public String toString() {

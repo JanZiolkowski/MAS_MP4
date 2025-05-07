@@ -1,6 +1,6 @@
 package main;
 
-import attributes_constraints.Car;
+import attributes_constraints_and_ordered.Car;
 import subset.Faith;
 import subset.Human;
 import unique_and_history.Guild;
@@ -17,21 +17,21 @@ public class Main {
 
         //Cases:
         //1. For Attribute Constraints
-        System.out.println("1. For Attribute Constraints:-------------------------");
+        System.out.println("\n1. For Attribute Constraints:-------------------------");
         AttributeConstraints();
-        System.out.println("2. For unique constraint-----------------------------");
+        System.out.println("\n2. For unique constraint-----------------------------");
         //2. For unique constraint
         UniqueConstraint();
         //3. For subset constraint:
-        System.out.println("3. For subset constraint:-------------------------");
+        System.out.println("\n3. For subset constraint:-------------------------");
         SubsetConstraint();
 
-        System.out.println("4. For ordered constraint:-------------------------");
-        //TODO:ORDERED
-        System.out.println("5. For history constraint with Custom Business:-------------------------");
+        System.out.println("\n4. For ordered constraint:-------------------------");
+        OrderedConstraint();
+        System.out.println("\n5. For history constraint with custom constraint:-------------------------");
         HistoryConstraintWithCustomBusiness();
         //6. XOR Constraint
-        System.out.println("5. For XOR constraint:-------------------------");
+        System.out.println("\n6. For XOR constraint:-------------------------");
         XORConstraint();
 
 
@@ -163,6 +163,28 @@ public class Main {
             e.printStackTrace();
         }
     }
+    public static void OrderedConstraint(){
+        try{
+        System.out.println("In attribute constraint representation we added to extent of Car one car and modified it!\n Let's check!");
+        System.out.println(Car.getExtentCars());
+        System.out.println("Let us create more cars and while doing that change their mileage!");
+            System.out.println("Adding more cars...");
+        Car car1 = new Car(69,"AW1234P");
+        Car car = new Car(4,"PW3712L");
+        Car car2 = new Car(79,"ZW2314W");
+            System.out.println("Extent: "+Car.getExtentCars());
+            System.out.println("Let's see sorted version of extent:\n"+ Car.getCarsSortedByMilage());
+            System.out.println("Let's modify all of cars mileage...");
+            car1.setMileage(89);
+            car.setMileage(28);
+            Car.getExtentCars().get(0).setMileage(51);
+            car2.setMileage(81);
+            System.out.println("Again unsorted extent:\t" + Car.getExtentCars());
+            System.out.println("And sorted one:\t"+ Car.getCarsSortedByMilage());
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
     public static void HistoryConstraintWithCustomBusiness(){
         try {
             LocalDateTime dateTimeNow = LocalDateTime.now();
@@ -196,6 +218,19 @@ public class Main {
             System.out.println("State at the end!");
             System.out.println(position);
             System.out.println(position_new);
+            System.out.println("Let's remove the position of Accountant and then Guard:");
+            System.out.println("references inside player before:" + player.getPositionsInGuildsWithHistory() + " and guild:" + guild.getPositionsWithHistory());
+            System.out.println("Dereference from player side...");
+            player.dereferencePosition(position);
+            System.out.println("references inside player after first position removal:" + player.getPositionsInGuildsWithHistory() + " and guild:" + guild.getPositionsWithHistory());
+            System.out.println("Dereference from Guild side...");
+            guild.dereferencePosition(position_new);
+            System.out.println("references inside player after two removals:" + player.getPositionsInGuildsWithHistory() + " and guild:" + guild.getPositionsWithHistory());
+            System.out.println("Let's see references to those removed objects!");
+            System.out.println(position_new);
+            System.out.println(position);
+            System.out.println("\n Let's assign roles again, but different ones and maybe with different dates (for example this represents that we need to load older unsaved data or reload ");
+
         }catch (Exception e){
             e.printStackTrace();
         }

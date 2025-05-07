@@ -157,6 +157,9 @@ public class Position {
         if(player!=null && guild != null){
             this.player=null;
             this.guild=null;
+            this.name=null;
+            this.startDate=null;
+            this.endDate=null;
 
         }
     }
@@ -192,6 +195,9 @@ public class Position {
 
     @Override
     public String toString() {
+        if(player==null || guild==null){
+            return "Removed!";
+        }
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy HH:mm");
         String stringRep = "Position{" +
                 "name='" + name + '\'' +
