@@ -142,17 +142,18 @@ public class Player {
     }
 
     /**
-     * Removal method! //TODO:
+     * Removal method!
      */
     public void removePlayer(){
-        //removing references //todo: remove all four references between objects
-        for(Position p : positionsInGuildsWithHistory){
-            dereferencePosition(p);
+        //removing references
+        for(int i=0;i<positionsInGuildsWithHistory.size()+1;i++){
+            dereferencePosition(positionsInGuildsWithHistory.get(0));//We need to pass 0 as an index in loop, because gradually the positions are being removed, hence they are moved to the beginning of the association list!
         }
         //For the unique constraint removal (from extent)
         classExtentMap.remove(this.nickname);
         this.name=null;
         this.nickname=null;
+        this.level=0;
     }
     @Override
     public String toString() {

@@ -230,7 +230,16 @@ public class Main {
             System.out.println(position_new);
             System.out.println(position);
             System.out.println("\n Let's assign roles again, but different ones and maybe with different dates (for example this represents that we need to load older unsaved data or reload ");
-
+            //This is third way, bu invoking static method
+            Position position1 = Position.CreatePosition("Builder",dateTimeNow.minusMonths(1),player,guild);
+            position1.setEndDate(dateTimeNow.minusDays(20));
+            Position position2 = Position.CreatePosition("Manager Builder",dateTimeNow.minusDays(19).minusHours(23).minusMinutes(58),player,guild);
+            System.out.println("Let's see players positions: "+ player.getPositionsInGuildsWithHistory());
+            System.out.println("However, I will now delete whole player object, with dereferencing all Positions and deleting their content:");
+            player.removePlayer();
+            System.out.println(player);
+            System.out.println(position1);
+            System.out.println(position2);
         }catch (Exception e){
             e.printStackTrace();
         }
